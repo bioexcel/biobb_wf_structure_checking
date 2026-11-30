@@ -11,7 +11,8 @@ dependencies:
   - biobb_chemistry==5.3.2
   - biobb_amber==5.3.1
   - modeller
-  - jupyterlab=3.6
-  - nodejs=16
-  - ipywidgets=7
-  - nglview
+  - molviewspec>=1.8
+  - ipywidgets
+  # AmberTools 26 breaks the binder build (mamba clean fails on a dangling bin/amber.conda symlink),
+  # see https://github.com/conda-forge/ambertools-feedstock/issues/193
+  - ambertools<26
