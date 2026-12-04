@@ -1,0 +1,8 @@
+#!/bin/bash
+# modeller comes from the salilab channel, which has no sharded package index. Solved
+# together with the env, mybinder.org's micromamba then misses conda-forge noarch packages
+# (rocrate, acpype: "does not exist", 2026-12-04). Installed here on its own, after the env.
+set -euo pipefail
+MAMBA="${MAMBA_EXE:-$(command -v micromamba || command -v mamba)}"
+"$MAMBA" install -y -p "${NB_PYTHON_PREFIX}" --override-channels -c salilab -c conda-forge modeller
+"$MAMBA" clean --all -f -y
