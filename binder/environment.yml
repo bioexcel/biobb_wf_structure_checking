@@ -11,6 +11,9 @@ dependencies:
   - biobb_model==5.4.0
   - biobb_chemistry==5.4.1
   - biobb_amber==5.4.0
+  # Biopython 1.89 removed SeqIO.FastaIO.as_fasta, which structure_check
+  # (biobb_structure_checking 3.16.5) calls. Drop the pin when it no longer does.
+  - biopython<1.89
   # modeller (salilab channel) is installed by binder/postBuild, see there
   - molviewspec>=1.8
   - ipywidgets

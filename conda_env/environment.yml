@@ -17,6 +17,9 @@ dependencies:
   # 3.16.5 goes on with an empty name when a ligand-name lookup on the BSC
   # monomers API fails; only a reply slower than 10 s still aborts the step.
   - biobb_structure_checking==3.16.5
+  # Biopython 1.89 removed SeqIO.FastaIO.as_fasta, which structure_check
+  # (biobb_structure_checking 3.16.5) calls. Drop the pin when it no longer does.
+  - biopython<1.89
   - modeller
   - jupyter
   - molviewspec>=1.8
